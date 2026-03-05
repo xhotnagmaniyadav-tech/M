@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagmani-Yadav Weds MYARA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --royal-red: #800000;
+            --cream: #fffdf5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Mobile Frame (Video Style) */
+        .invitation-card {
+            width: 100%;
+            max-width: 400px;
+            height: 90vh;
+            background: var(--cream);
+            position: relative;
+            border: 6px double var(--gold);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+            padding: 40px 20px;
+        }
+
+        /* Royal Arch Background Decoration */
+        .invitation-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/french-stucco.png');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Animated Flowers (Top & Bottom) */
+        .flower-img {
+            width: 180px;
+            position: absolute;
+            z-index: 5;
+        }
+        .top-f { top: -20px; animation: fadeInDown 2s; }
+        .bottom-f { bottom: -20px; transform: rotate(180deg); animation: fadeInUp 2s; }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            margin-top: 40px;
+        }
+
+        .shubh-vivah {
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: var(--royal-red);
+            margin: 5px 0;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+
+        .weds-circle {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px auto;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .date-box {
+            margin-top: 30px;
+            padding: 15px;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            width: 250px;
+        }
+
+        .date-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        /* Floating Lotus Water Effect */
+        .water-effect {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(transparent, rgba(212, 175, 55, 0.1));
+            z-index: 2;
+        }
+
+        /* DEVELOPER NAME - DYNAMIC COLOR CHANGE */
+        .dev-tag {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            z-index: 20;
+            animation: colorAnimation 5s infinite linear;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes colorAnimation {
+            0% { color: #ff0000; }
+            25% { color: #00ff00; }
+            50% { color: #0000ff; }
+            75% { color: #ff00ff; }
+            100% { color: #ff0000; }
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="weddingSong" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="invitation-card animate__animated animate__zoomIn">
+        <button class="music-btn" onclick="togglePlay()">🎵</button>
+        
+        <img src="https://i.imgur.com/89P8WqO.png" class="flower-img top-f" alt="decor">
+        
+        <div class="content">
+            <p class="shubh-vivah animate__animated animate__fadeIn">SHUBH VIVAH</p>
+            
+            <h1 class="animate__animated animate__fadeInLeft" style="animation-delay: 0.5s;">Nagmani-Yadav</h1>
+            <div class="weds-circle animate__animated animate__rotateIn" style="animation-delay: 1s;">Weds</div>
+            <h1 class="animate__animated animate__fadeInRight" style="animation-delay: 0.5s;">MYARA</h1>
+
+            <div class="date-box animate__animated animate__fadeInUp" style="animation-delay: 1.5s;">
+                <p style="font-size: 0.7rem; letter-spacing: 3px;">SAVE THE DATE</p>
+                <div class="date-text">21.05.2026</div>
+                <p style="font-size: 0.8rem; margin-top: 5px;">THURSDAY | 5:00 PM</p>
+            </div>
+
+            <p class="animate__animated animate__fadeIn" style="margin-top: 25px; font-size: 0.8rem; color: #555;">
+                "Your presence will make this day even more special."
+            </p>
+        </div>
+
+        <div class="water-effect"></div>
+        <img src="https://i.imgur.com/uR1uO6I.png" class="flower-img bottom-f" alt="lotus">
+
+        <div class="dev-tag">
+            Developed by Nagmani-Yadav
+        </div>
+    </div>
+
+    <script>
+        var song = document.getElementById("weddingSong");
+        function togglePlay() {
+            return song.paused ? song.play() : song.pause();
+        };
+
+        // For autoplay on first click anywhere
+        document.body.addEventListener('click', function() {
+            // song.play(); // Uncomment to enable
+        }, {once: true});
+    </script>
+</body>
+</html>
